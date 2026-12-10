@@ -1,0 +1,84 @@
+name: "Fehlerbericht"
+description: "Etwas funktioniert nicht oder ist falsch."
+title: "[Fehler] "
+labels:
+  - "art:fehler"
+body:
+  - type: markdown
+    attributes:
+      value: "Bitte einfach in eigenen Worten ausfüllen. Fachbegriffe sind nicht nötig. Pflichtfelder sind markiert."
+  - type: dropdown
+    id: unternehmen
+    attributes:
+      label: "Unternehmen"
+      options:
+        - "Novoscore"
+        - "Schleebach Immobilien"
+        - "Schleebach Holding"
+        - "Unternehmensübergreifend"
+    validations:
+      required: true
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: "Bereich (optional)"
+      description: "Hilft bei der Zuordnung; wird bei Bedarf angepasst."
+      options:
+        - "Weiß ich nicht"
+        - "Website"
+        - "Automatisierung"
+        - "Bewertung"
+        - "Marketing / Vertrieb"
+        - "Marke / Inhalte"
+        - "Strategie"
+      default: 0
+    validations:
+      required: false
+  - type: textarea
+    id: feld1
+    attributes:
+      label: "Was ist falsch oder funktioniert nicht?"
+      description: "Beschreiben Sie, was Sie gesehen haben."
+    validations:
+      required: true
+  - type: textarea
+    id: feld2
+    attributes:
+      label: "Was hätten Sie erwartet?"
+      description: "Was sollte stattdessen passieren oder zu sehen sein?"
+    validations:
+      required: false
+  - type: textarea
+    id: feld3
+    attributes:
+      label: "Wie kann man den Fehler nachstellen?"
+      description: "Schritte, Seite, Gerät/Browser, Uhrzeit. Bitte keine Screenshots mit Kundendaten."
+    validations:
+      required: false
+  - type: dropdown
+    id: dringlichkeit
+    attributes:
+      label: "Dringlichkeit"
+      options:
+        - "Niedrig – irgendwann"
+        - "Normal – im üblichen Ablauf"
+        - "Hoch – bald nötig"
+        - "Dringend – fester Termin (bitte im Text nennen)"
+      default: 1
+    validations:
+      required: true
+  - type: textarea
+    id: hinweise
+    attributes:
+      label: "Weitere Hinweise (optional)"
+      description: "Links, Beispiele, Ansprechpartner. Keine Zugangsdaten und keine Kundendaten."
+    validations:
+      required: false
+  - type: checkboxes
+    id: sicherheit
+    attributes:
+      label: Sicherheitshinweis
+      description: "Bitte nichts eintragen, was nicht in ein Ticket gehört. Dieser Text ist reine Information und löst nichts automatisch aus."
+      options:
+        - label: Keine Zugangsdaten, keine personenbezogenen Kunden-/Gutachtendaten enthalten
+          required: true

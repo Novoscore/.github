@@ -1,0 +1,84 @@
+name: "Automatisierungsidee"
+description: "Ein wiederkehrender Ablauf soll automatisch oder einfacher laufen."
+title: "[Automatisierung] "
+labels:
+  - "art:automatisierung"
+body:
+  - type: markdown
+    attributes:
+      value: "Bitte einfach in eigenen Worten ausfüllen. Fachbegriffe sind nicht nötig. Pflichtfelder sind markiert."
+  - type: dropdown
+    id: unternehmen
+    attributes:
+      label: "Unternehmen"
+      options:
+        - "Novoscore"
+        - "Schleebach Immobilien"
+        - "Schleebach Holding"
+        - "Unternehmensübergreifend"
+    validations:
+      required: true
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: "Bereich (optional)"
+      description: "Hilft bei der Zuordnung; wird bei Bedarf angepasst."
+      options:
+        - "Weiß ich nicht"
+        - "Website"
+        - "Automatisierung"
+        - "Bewertung"
+        - "Marketing / Vertrieb"
+        - "Marke / Inhalte"
+        - "Strategie"
+      default: 0
+    validations:
+      required: false
+  - type: textarea
+    id: feld1
+    attributes:
+      label: "Welcher Ablauf soll automatisiert werden?"
+      description: "Wer macht heute was, in welcher Reihenfolge, wie oft?"
+    validations:
+      required: true
+  - type: textarea
+    id: feld2
+    attributes:
+      label: "Was soll danach automatisch passieren?"
+      description: "Gewünschtes Ergebnis in einfachen Worten. Wo soll ein Mensch weiterhin prüfen oder freigeben?"
+    validations:
+      required: false
+  - type: textarea
+    id: feld3
+    attributes:
+      label: "Ziel / Akzeptanzkriterien"
+      description: "Woran erkennen wir, dass es gut funktioniert?"
+    validations:
+      required: false
+  - type: dropdown
+    id: dringlichkeit
+    attributes:
+      label: "Dringlichkeit"
+      options:
+        - "Niedrig – irgendwann"
+        - "Normal – im üblichen Ablauf"
+        - "Hoch – bald nötig"
+        - "Dringend – fester Termin (bitte im Text nennen)"
+      default: 1
+    validations:
+      required: true
+  - type: textarea
+    id: hinweise
+    attributes:
+      label: "Weitere Hinweise (optional)"
+      description: "Links, Beispiele, Ansprechpartner. Keine Zugangsdaten und keine Kundendaten."
+    validations:
+      required: false
+  - type: checkboxes
+    id: sicherheit
+    attributes:
+      label: Sicherheitshinweis
+      description: "Bitte nichts eintragen, was nicht in ein Ticket gehört. Dieser Text ist reine Information und löst nichts automatisch aus."
+      options:
+        - label: Keine Zugangsdaten, keine personenbezogenen Kunden-/Gutachtendaten enthalten
+          required: true
